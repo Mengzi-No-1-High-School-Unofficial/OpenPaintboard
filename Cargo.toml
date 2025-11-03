@@ -7,5 +7,6 @@ edition = "2024"
 
 [workspace]
 members = [
-    "crates/openpaintboard-protocol"
+    "crates/openpaintboard-protocol",
+    "crates/openpaintboard-storage"
 ]
