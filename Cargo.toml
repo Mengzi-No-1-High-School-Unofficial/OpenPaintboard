@@ -1,12 +1,31 @@
 [package]
 name = "OpenPaintboard"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+axum = { version = "0.7", features = ["json"] }
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tower = { version = "0.5" }
+tower-http = { version = "0.5", features = ["cors"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+openpaintboard-http = { path = "crates/openpaintboard-http" }
+openpaintboard-storage = { path = "crates/openpaintboard-storage" }
+bytes = "1.0"
+
+[dev-dependencies]
+bytes = "1.0"
+criterion = { version = "0.5", features = ["async_tokio"] }
+
+[[bench]]
+name = "http_api_benchmark"
+harness = false
 
 [workspace]
 members = [
     "crates/openpaintboard-protocol",
-    "crates/openpaintboard-storage"
+    "crates/openpaintboard-storage",
+    "crates/openpaintboard-http"
 ]
